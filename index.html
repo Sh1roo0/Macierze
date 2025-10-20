@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Macierze</title>
+</head>
+<body>
+    
+
+    <article>
+        <img src="macierz1.DNG" alt="">
+    </article>
+    <article>
+        <img src="macierz2.DNG" alt="">
+    </article>
+    <article>
+        <img src="macierz3.DNG" alt="">
+    </article>
+
+    <script>
+       
+    // Funkcja mnożąca dwie macierze A i B
+    function mult(A, B) {
+      let rowsA = A.length;
+      let colsA = A[0].length;
+      let rowsB = B.length;
+      let colsB = B[0].length;
+
+      if (colsA !== rowsB) {
+        throw new Error("Liczba kolumn A musi być równa liczbie wierszy B");
+      }
+
+      let C = [];
+      for (let i = 0; i < rowsA; i++) {
+        C[i] = [];
+        for (let j = 0; j < colsB; j++) {
+          let sum = 0;
+          for (let k = 0; k < colsA; k++) {
+            sum += A[i][k] * B[k][j];
+          }
+          C[i][j] = sum;
+        }
+      }
+      return C;
+    }
+
+    // Funkcja pomocnicza do ładnego wypisywania macierzy
+    function printMatrix(M) {
+      for (let i = 0; i < M.length; i++) {
+        console.log(M[i].join("\t"));
+      }
+    }
+
+    // Przykład 1
+    let A = [
+      [2, 3, 4, 5],
+      [6, 7, 8, 9],
+      [1, 1, 1, 2]
+    ];
+    let B = [
+      [1, 5, 1],
+      [2, 6, 2],
+      [3, 7, 1],
+      [4, 8, 1]
+    ];
+    let C1 = mult(A, B);
+    console.log("Wynik C1:");
+    printMatrix(C1);
+
+    // Przykład 2
+    let AA = [
+      [3],
+      [4],
+      [5],
+      [6]
+    ];
+    let BB = [
+      [1, 2, 3, 4]
+    ];
+    let C2 = mult(AA, BB);
+    console.log("Wynik C2:");
+    printMatrix(C2);
+
+    // Przykład 3
+    let AAA = [
+      [1, 1, 1, 1, 2],
+      [3, 4, 5, 6, 7],
+      [3, 4, 1, 1, 2]
+    ];
+    let BBB = [
+      [1, 2, 1],
+      [2, 2, 2],
+      [3, 2, 3],
+      [4, 2, 1],
+      [5, 3, 1]
+    ];
+    let C3 = mult(AAA, BBB);
+    console.log("Wynik C3:");
+    printMatrix(C3);
+
+    </script>
+</body>
+</html>

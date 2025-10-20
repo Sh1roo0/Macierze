@@ -1,0 +1,18 @@
+body{
+    background-color: lightgray;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+article{
+    width: 50%;
+    height: 800px;
+    background-color: white;
+    margin: 40px  0;
+    display: flex;
+    border: solid black 5px;
+}
+img{
+    width: 100%;
+}
